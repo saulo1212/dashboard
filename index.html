@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Locações e Fretes 3D · Outubro/2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="banner">
+      <div>
+        <h1>RESULTADO – LOCAÇÕES E FRETES</h1>
+        <p id="period"></p>
+      </div>
+      <div class="brand">C2JA <small>HOLDING</small></div>
+    </header>
+
+    <div class="page">
+      <div class="toolbar">
+        <span class="muted strong">Tipo de gráfico</span>
+        <div class="seg" id="seg">
+          <button data-mode="3d">🧊 3D</button>
+          <button data-mode="2d">📊 2D</button>
+        </div>
+        <button id="theme" class="btn ghost" title="Alternar tema">◐</button>
+      </div>
+
+      <section id="view3d" class="stage">
+        <div id="canvas"></div>
+        <div id="loading" class="loading">Carregando…</div>
+        <div id="tooltip" class="tooltip" hidden></div>
+        <div class="hint">Arraste para girar • botão direito para mover • roda para zoom • clique em um elemento</div>
+        <div class="zoom">
+          <button id="zin" title="Zoom +">＋</button>
+          <button id="zout" title="Zoom −">－</button>
+          <button id="reset" title="Voltar à visão geral">⟲</button>
+          <button id="full" title="Tela cheia">⛶</button>
+        </div>
+        <aside id="detail" class="detail" hidden></aside>
+      </section>
+
+      <section id="summary" class="summary"></section>
+      <section id="view2d" class="view2d" hidden></section>
+
+      <footer class="foot">
+        <div class="foot-main">🎯 <b>Mais eficiência e controle nos custos de locações e fretes</b></div>
+        <div>⚙️ <b>Agilidade</b><span>no atendimento das demandas</span></div>
+        <div>📈 <b>Otimização</b><span>dos recursos, equipamentos e fretes</span></div>
+        <div>🤝 <b>Suporte às obras</b><span>com foco em resultados</span></div>
+        <div>🌿 <b>Gestão eficiente</b><span>para um futuro mais sustentável</span></div>
+      </footer>
+    </div>
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
