@@ -7,7 +7,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body class="locked">
+    <div id="gate" class="gate">
+      <form id="gate-form" class="gate-card" autocomplete="off">
+        <div class="gate-brand">C2JA <small>HOLDING</small></div>
+        <h2>Acesso restrito</h2>
+        <p>Digite o código para visualizar os gráficos.</p>
+        <input id="gate-input" type="password" inputmode="numeric" placeholder="Código de acesso" autocomplete="off" />
+        <p id="gate-error" class="gate-error" hidden>Código incorreto. Tente novamente.</p>
+        <button type="submit">Entrar</button>
+      </form>
+    </div>
+
     <header class="banner">
       <div>
         <h1>RESULTADO – LOCAÇÕES E FRETES</h1>
@@ -52,6 +63,6 @@
       </footer>
     </div>
     <div id="toast" class="toast" hidden></div>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/gate.js"></script>
   </body>
 </html>

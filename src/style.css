@@ -131,3 +131,31 @@ h1{margin:0;font-size:28px}.head p{margin:4px 0 0;color:var(--muted);font-size:1
 .m-tip{position:fixed;left:0;top:0;pointer-events:none;z-index:20;background:#212b36;color:#fff;padding:8px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:260px}
 .m-tip small{display:block;opacity:.8;font-size:12px}.m-tip b{font-size:15px}
 @media(prefers-reduced-motion:reduce){.m-card,.m-bar,.m-seg,.m-pbar i,[data-reveal]{transition:none!important}.m-card,[data-reveal]{opacity:1;transform:none}.m-bar{transform:none}.m-seg-bar i{width:var(--w)!important}.m-spark polyline{stroke-dashoffset:0}.m-spark circle{opacity:1}}
+body.locked>:not(#gate){display:none}
+.gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at 50% 20%,var(--stage1) 0%,var(--stage2) 75%);z-index:100}
+.gate-card{width:100%;max-width:360px;background:var(--card);border-radius:16px;padding:32px 28px;box-shadow:var(--shadow);text-align:center}
+.gate-brand{font-weight:800;font-size:22px;color:var(--primary)}.gate-brand small{font-size:11px;color:var(--muted);letter-spacing:.1em}
+.gate-card h2{margin:16px 0 4px;font-size:22px}.gate-card p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.gate-card input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:600 18px inherit;text-align:center;letter-spacing:.2em}
+.gate-card input:focus{outline:2px solid var(--primary);border-color:transparent}
+.gate-card button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:var(--primary);color:#fff;font:700 15px inherit;cursor:pointer}
+.gate-card button:hover{filter:brightness(1.08)}
+.gate-error{color:#ff5630!important;margin:10px 0 0!important}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* ---- efeitos ao passar o mouse (gráficos 2D) ---- */
+.m-card.in{transition:opacity 1.5s ease,transform 1.5s ease,translate .25s ease,box-shadow .25s ease,border-color .25s ease;transition-delay:0s}
+.m-card.in:hover{translate:0 -4px;border-color:var(--primary);box-shadow:0 14px 32px rgba(0,0,0,.18)}
+/* barras: a barra sob o mouse sobe e brilha, as demais escurecem */
+.m-bar-g .m-bar{transform-box:fill-box;transform-origin:bottom;transition-property:transform,filter,opacity}
+.m-svg:has(.m-bar-g:hover) .m-bar-g:not(:hover) .m-bar{opacity:.4}
+.m-card.in .m-bar-g:hover .m-bar{transform:scaleY(1.04) scaleX(1.08);transition-duration:.25s;transition-delay:0s}
+/* rosca: o segmento destacado engorda, os outros esmaecem */
+.m-seg{transition:stroke-dasharray 5.1s cubic-bezier(.2,.8,.2,1) var(--d),stroke-width .25s ease,opacity .25s ease}
+.m-donut:has(.m-seg:hover) .m-seg:not(:hover){opacity:.4}
+.m-seg:hover{stroke-width:26;filter:brightness(1.1) drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+/* rankings e legendas */
+.m-rank li,.m-legend li{border-radius:12px;padding:6px 8px;margin:-6px -8px;transition:background .2s ease,translate .2s ease}
+.m-rank li:hover,.m-legend li:hover{background:color-mix(in srgb,var(--primary) 10%,transparent);translate:4px 0}
+.m-rank li:hover .m-pos{transform:scale(1.1) rotate(-4deg)}.m-pos{transition:transform .2s ease}
+.m-rank li:hover .m-pbar i{filter:brightness(1.15)}
+@media(prefers-reduced-motion:reduce){.m-card.in:hover,.m-rank li:hover,.m-legend li:hover{translate:none}}
