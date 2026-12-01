@@ -162,7 +162,7 @@ export function render2D(container, report, groups) {
         <span class="m-k">Custo total · ${r.period}</span>
         <strong class="m-num" data-count="${r.total.value}" data-kind="brl">${brl(r.total.value)}</strong>
         <div class="m-row">
-          ${mom ? `<span class="m-badge ${mom.up ? 'good' : 'bad'}">${mom.text}</span><small>vs setembro</small>` : ''}
+          ${mom ? `<span class="m-badge ${mom.up ? 'good' : 'bad'}">${mom.text}</span><small>vs ${d.prev.label.split('/')[0].toLowerCase()}</small>` : ''}
           ${spark(r.months.map((m) => m.value), '#7dd3fc')}
         </div>
       </article>
@@ -175,7 +175,7 @@ export function render2D(container, report, groups) {
       </article>
 
       <article class="m-card m-hero teal">
-        <span class="m-k">Redução jun → out</span>
+        <span class="m-k">Redução ${d.first.short.toLowerCase()} → ${d.last.short.toLowerCase()}</span>
         <strong class="m-num" data-count="${Math.abs(d.reductionPct)}" data-kind="pct">${pctText(d.reductionPct)}</strong>
         <p>${summaryText(r)}</p>
       </article>
@@ -198,7 +198,7 @@ export function render2D(container, report, groups) {
 
     <div class="m-main two">
       <article class="m-card">
-        <header><h2>Obras com maior custo</h2><span>Locação</span></header>
+        <header><h2>Obras com maior custo</h2><span>Locação · ${r.worksPeriod ?? r.period}</span></header>
         <ol class="m-rank">${works
           .map(
             (w, i) => `<li data-tip="${w.label}|${w.full}|${w.sub}">

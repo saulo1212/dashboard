@@ -3,16 +3,19 @@
 // Para ligar a uma API/planilha, troque `REPORT` (ou `fetchReport`) por dados reais.
 
 export const REPORT = {
-  period: 'Outubro/2026',
+  period: 'Novembro/2026',
   months: [
     { label: 'Junho/2026', short: 'Jun', value: 439814.15 },
     { label: 'Julho/2026', short: 'Jul', value: 429087.7 },
     { label: 'Agosto/2026', short: 'Ago', value: 418962.13 },
     { label: 'Setembro/2026', short: 'Set', value: 416092.13 },
     { label: 'Outubro/2026', short: 'Out', value: 422950.45 },
+    { label: 'Novembro/2026', short: 'Nov', value: 402879.12 },
   ],
-  requests: { total: 222, rentals: 203, freight: 19 },
-  total: { value: 422950.45, rentals: 362921.69, freight: 60028.76 },
+  requests: { total: 243, rentals: 207, freight: 36 },
+  total: { value: 402879.12, rentals: 288945.87, freight: 113933.25 },
+  // Ranking de obras ainda é de outubro (novembro não foi informado).
+  worksPeriod: 'Outubro/2026',
   works: [
     { name: 'Obra 406 – P.M. Nova Lima', value: 48415.24 },
     { name: 'Obra 422 – P.M. São Gonçalo do Abaeté', value: 45261.75 },
@@ -54,9 +57,9 @@ export function derive(report) {
 
 export function summaryText(report) {
   const d = derive(report);
-  const a = `Redução de ${brl(d.reduction)} entre ${d.first.label.split('/')[0].toLowerCase()} e ${report.period.toLowerCase()}`;
+  const a = `Redução de ${brl(d.reduction)} entre ${d.first.label.split('/')[0].toLowerCase()} e ${report.period.split('/')[0].toLowerCase()}`;
   const dir = d.vsPrev >= 0 ? 'aumento' : 'redução';
-  return `${a}, equivalente a ${pct(d.reductionPct)}. Em relação a setembro, houve ${dir} de ${brl(
+  return `${a}, equivalente a ${pct(d.reductionPct)}. Em relação a ${d.prev.label.split('/')[0].toLowerCase()}, houve ${dir} de ${brl(
     Math.abs(d.vsPrev),
   )} (${pct(d.vsPrevPct)}).`;
 }
@@ -74,7 +77,7 @@ const trendMoM = (cur, prev) => {
   };
 };
 
-const MONTH_COLORS = ['#4A9BE8', '#3C8BE0', '#1E78E6', '#0B3B7A', '#14B8C4'];
+const MONTH_COLORS = ['#4A9BE8', '#3C8BE0', '#1E78E6', '#0B3B7A', '#0E8FA0', '#14B8C4'];
 
 export function buildGroups(report) {
   const sharePct = (v, total) => Math.round((v / total) * 100);
@@ -101,7 +104,7 @@ export function buildGroups(report) {
     },
     {
       id: 'works',
-      title: 'Obras com maior custo · Locação',
+      title: `Obras com maior custo · Locação · ${report.worksPeriod ?? report.period}`,
       kind: 'bars',
       shape: 'hex',
       items: report.works.map((w, i) => ({
