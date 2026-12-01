@@ -1,3 +1,4 @@
+import './style.css';
 // Tela de acesso: o dashboard só carrega depois do código correto.
 // Obs.: proteção do lado do cliente (impede acesso casual, não é segurança forte).
 const HASH = 'c1de46ac5d801e709515d61717fa1d19b0008b2ecc0ddc284b8ef4adbaae6737';
