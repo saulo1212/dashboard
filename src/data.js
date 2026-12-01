@@ -9,7 +9,7 @@ export const REPORT = {
     { label: 'Agosto/2026', short: 'Ago', value: 418962.13 },
     { label: 'Setembro/2026', short: 'Set', value: 416092.13 },
     { label: 'Outubro/2026', short: 'Out', value: 422950.45 },
-    { label: 'Novembro/2026', short: 'Nov', value: 402879.12 },
+    { label: 'Novembro/2026', short: 'Nov', value: 463368.94 },
   ],
   // Detalhamento por mês (só os meses com dados completos podem ser selecionados).
   details: {
@@ -24,8 +24,7 @@ export const REPORT = {
     },
     Nov: {
       requests: { total: 243, rentals: 207, freight: 36 },
-      // Locação informada: 349.435,69; frete = total − locação.
-      total: { value: 402879.12, rentals: 349435.69, freight: 53443.43 },
+      total: { value: 463368.94, rentals: 349435.69, freight: 113933.25 },
       works: [
         { name: 'Obra 425 – Conceição do Mato Dentro', value: 54592.06 },
         { name: 'Obra 406 – Nova Lima', value: 53869.03 },
@@ -89,7 +88,7 @@ export function derive(report) {
 
 export function summaryText(report) {
   const d = derive(report);
-  const a = `Redução de ${brl(d.reduction)} entre ${d.first.label.split('/')[0].toLowerCase()} e ${report.period.split('/')[0].toLowerCase()}`;
+  const a = `${d.reduction >= 0 ? 'Redução' : 'Aumento'} de ${brl(Math.abs(d.reduction))} entre ${d.first.label.split('/')[0].toLowerCase()} e ${report.period.split('/')[0].toLowerCase()}`;
   const dir = d.vsPrev >= 0 ? 'aumento' : 'redução';
   return `${a}, equivalente a ${pct(d.reductionPct)}. Em relação a ${d.prev.label.split('/')[0].toLowerCase()}, houve ${dir} de ${brl(
     Math.abs(d.vsPrev),
