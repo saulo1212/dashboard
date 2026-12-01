@@ -1,5 +1,5 @@
 import './style.css';
-import { fetchReport, buildGroups, derive, summaryText, brl } from './data.js';
+import { fetchReport, selectMonth, buildGroups, derive, summaryText, brl } from './data.js';
 import { render2D as renderModern2D } from './view2d.js';
 
 const $ = (id) => document.getElementById(id);
@@ -23,6 +23,7 @@ const store = {
 // Padrão: 2D e tema escuro. (Chaves v2 para ignorar preferências antigas salvas.)
 let mode = store.get('dash-mode-v2', '2d');
 let theme = store.get('dash-theme-v2', 'dark');
+let base = null;
 let report = null;
 let groups = [];
 let scene = null;
@@ -131,7 +132,19 @@ function renderSummary() {
 
 // ---------- 2D (interface moderna: src/view2d.js) ----------
 function render2D() {
-  renderModern2D($('view2d'), report, groups);
+  renderModern2D($('view2d'), report, groups, chooseMonth);
+}
+
+// ---------- troca de mês (clique na barra do gráfico) ----------
+function chooseMonth(index) {
+  if (index === report.sel) return;
+  report = selectMonth(base, index);
+  groups = buildGroups(report);
+  $('period').textContent = report.period;
+  renderSummary();
+  if (mode === '3d') pushScene();
+  else render2D();
+  toast(`Dados de ${report.period}`);
 }
 
 // ---------- modo / tema ----------
@@ -199,7 +212,8 @@ new IntersectionObserver(
 ).observe($('view3d'));
 
 (async () => {
-  report = await fetchReport();
+  base = await fetchReport();
+  report = selectMonth(base, base.months.length - 1);
   groups = buildGroups(report);
   $('period').textContent = report.period;
   renderSummary();

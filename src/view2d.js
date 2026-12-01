@@ -37,12 +37,12 @@ function barChart(items) {
       const x = padL + slot * i + (slot - bw) / 2;
       const top = y(it.value);
       const h = H - padB - top;
-      const last = i === items.length - 1;
+      const last = !!it.selected;
       const tr = it.trend
         ? `<g class="m-chip ${it.trend.up ? 'good' : 'bad'}" transform="translate(${x + bw / 2},${top - 34})">
              <rect x="-30" y="-11" width="60" height="22" rx="11"/><text y="4" text-anchor="middle">${it.trend.text}</text></g>`
         : '';
-      return `<g class="m-bar-g" data-tip="${it.label}|${it.full}|${it.trend ? `${it.trend.text} ${it.trendLabel}` : ''}">
+      return `<g class="m-bar-g${it.selectable ? ' sel-able' : ''}" ${it.selectable ? `data-month="${it.monthIndex}"` : ''} data-tip="${it.label}|${it.full}|${it.trend ? `${it.trend.text} ${it.trendLabel}` : ''}">
         <rect class="m-bar ${last ? 'last' : ''}" x="${x}" y="${top}" width="${bw}" height="${h}" rx="9"
           style="--d:${i * 600}ms;transform-origin:${x + bw / 2}px ${H - padB}px;fill:url(#g${last ? 'Last' : 'Bar'})"/>
         <text x="${x + bw / 2}" y="${top - 8}" text-anchor="middle" class="m-val">${compact(it.value).replace('R$ ', '')}</text>
@@ -144,7 +144,7 @@ function bindTips(root) {
 }
 
 // ---------- tela ----------
-export function render2D(container, report, groups) {
+export function render2D(container, report, groups, onMonth) {
   const d = derive(report);
   const cost = groups.find((g) => g.id === 'cost').items;
   const works = groups.find((g) => g.id === 'works').items;
@@ -152,7 +152,7 @@ export function render2D(container, report, groups) {
   const total = groups.find((g) => g.id === 'total').items;
   const r = report;
   const maxWork = Math.max(...works.map((w) => w.value));
-  const mom = cost[cost.length - 1].trend;
+  const mom = cost[d.sel].trend;
   const rq = r.requests;
 
   container.innerHTML = `
@@ -251,4 +251,7 @@ export function render2D(container, report, groups) {
   );
   cards.forEach((c) => observer.observe(c));
   bindTips(container);
+  container.querySelectorAll('[data-month]').forEach((g) => {
+    g.addEventListener('click', () => onMonth?.(Number(g.dataset.month)));
+  });
 }

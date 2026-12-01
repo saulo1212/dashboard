@@ -3,7 +3,6 @@
 // Para ligar a uma API/planilha, troque `REPORT` (ou `fetchReport`) por dados reais.
 
 export const REPORT = {
-  period: 'Novembro/2026',
   months: [
     { label: 'Junho/2026', short: 'Jun', value: 439814.15 },
     { label: 'Julho/2026', short: 'Jul', value: 429087.7 },
@@ -12,16 +11,43 @@ export const REPORT = {
     { label: 'Outubro/2026', short: 'Out', value: 422950.45 },
     { label: 'Novembro/2026', short: 'Nov', value: 402879.12 },
   ],
-  requests: { total: 243, rentals: 207, freight: 36 },
-  total: { value: 402879.12, rentals: 288945.87, freight: 113933.25 },
-  // Ranking de obras ainda é de outubro (novembro não foi informado).
-  worksPeriod: 'Outubro/2026',
-  works: [
-    { name: 'Obra 406 – P.M. Nova Lima', value: 48415.24 },
-    { name: 'Obra 422 – P.M. São Gonçalo do Abaeté', value: 45261.75 },
-    { name: 'Obra 425 – P.M. Conceição do Mato Dentro', value: 43522.05 },
-  ],
+  // Detalhamento por mês (só os meses com dados completos podem ser selecionados).
+  details: {
+    Out: {
+      requests: { total: 222, rentals: 203, freight: 19 },
+      total: { value: 422950.45, rentals: 362921.69, freight: 60028.76 },
+      works: [
+        { name: 'Obra 406 – P.M. Nova Lima', value: 48415.24 },
+        { name: 'Obra 422 – P.M. São Gonçalo do Abaeté', value: 45261.75 },
+        { name: 'Obra 425 – P.M. Conceição do Mato Dentro', value: 43522.05 },
+      ],
+    },
+    Nov: {
+      requests: { total: 243, rentals: 207, freight: 36 },
+      total: { value: 402879.12, rentals: 288945.87, freight: 113933.25 },
+      // Ranking de obras de novembro não informado: usa o de outubro (rotulado).
+      worksFrom: 'Out',
+    },
+  },
 };
+
+// Monta o relatório de um mês específico (índice em `months`).
+export function selectMonth(base, index) {
+  const m = base.months[index];
+  const det = base.details[m.short];
+  const wFrom = det.worksFrom ?? m.short;
+  const wMonth = base.months.find((x) => x.short === wFrom);
+  return {
+    months: base.months,
+    details: base.details,
+    sel: index,
+    period: m.label,
+    requests: det.requests,
+    total: det.total,
+    works: det.works ?? base.details[wFrom].works,
+    worksPeriod: wMonth.label,
+  };
+}
 
 export async function fetchReport() {
   return REPORT;
@@ -40,11 +66,13 @@ const pct = (v, digits = 1) =>
 // ---------- indicadores derivados (calculados dos dados, não digitados) ----------
 export function derive(report) {
   const first = report.months[0];
-  const last = report.months[report.months.length - 1];
-  const prev = report.months[report.months.length - 2];
+  const sel = report.sel ?? report.months.length - 1;
+  const last = report.months[sel];
+  const prev = report.months[sel - 1];
   const fromFirst = first.value - last.value; // redução jun → out
   const fromPrev = last.value - prev.value; // variação set → out
   return {
+    sel,
     first,
     last,
     prev,
@@ -98,6 +126,9 @@ export function buildGroups(report) {
         full: brl(m.value),
         color: MONTH_COLORS[i],
         trend: trendMoM(m.value, report.months[i - 1]?.value),
+        monthIndex: i,
+        selectable: !!report.details[m.short],
+        selected: i === (report.sel ?? report.months.length - 1),
         trendLabel: 'vs mês anterior',
         sub: 'Custo total de locações e fretes',
       })),
