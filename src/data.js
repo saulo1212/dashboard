@@ -24,9 +24,13 @@ export const REPORT = {
     },
     Nov: {
       requests: { total: 243, rentals: 207, freight: 36 },
-      total: { value: 402879.12, rentals: 288945.87, freight: 113933.25 },
-      // Ranking de obras de novembro não informado: usa o de outubro (rotulado).
-      worksFrom: 'Out',
+      // Locação informada: 349.435,69; frete = total − locação.
+      total: { value: 402879.12, rentals: 349435.69, freight: 53443.43 },
+      works: [
+        { name: 'Obra 425 – Conceição do Mato Dentro', value: 54592.06 },
+        { name: 'Obra 406 – Nova Lima', value: 53869.03 },
+        { name: 'Obra 468 – Lavras', value: 41201.91 },
+      ],
     },
   },
 };
